@@ -1,0 +1,502 @@
+[
+    {
+        "id": "chip_0000",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0001",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0002",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0003",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0004",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0005",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0006",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0007",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0008",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0009",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0010",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0011",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0012",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0013",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0014",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0015",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0016",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0017",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0018",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0019",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0020",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0021",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0022",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0023",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0024",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0025",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0026",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0027",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0028",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0029",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0030",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0031",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0032",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0033",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0034",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0035",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0036",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0037",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0038",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0039",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0040",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0041",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0042",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0043",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0044",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0045",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0046",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0047",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0048",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0049",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0050",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0051",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0052",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0053",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0054",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0055",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0056",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0057",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0058",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0059",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0060",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0061",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0062",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0063",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0064",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0065",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0066",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0067",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0068",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0069",
+        "split": "train",
+        "has_water": true
+    },
+    {
+        "id": "chip_0070",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0071",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0072",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0073",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0074",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0075",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0076",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0077",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0078",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0079",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0080",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0081",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0082",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0083",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0084",
+        "split": "val",
+        "has_water": true
+    },
+    {
+        "id": "chip_0085",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0086",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0087",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0088",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0089",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0090",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0091",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0092",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0093",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0094",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0095",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0096",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0097",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0098",
+        "split": "test",
+        "has_water": true
+    },
+    {
+        "id": "chip_0099",
+        "split": "test",
+        "has_water": true
+    }
+]

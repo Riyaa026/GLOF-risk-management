@@ -1,0 +1,9 @@
+{
+    "status": "success",
+    "features": {
+        "ndwi": 1,
+        "mndwi": 1,
+        "topographic_weight": 1,
+        "glcm": 2
+    }
+}

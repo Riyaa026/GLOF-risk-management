@@ -1,0 +1,61 @@
+# TG-U-Net Training Configuration
+# All values from paper unless marked [ASSUMED]
+
+data:
+  chip_size: 256
+  num_channels_optical: 6
+  num_channels_sar: 2
+  num_channels_dem: 2
+  resolution_m: 12.5
+  train_split: 0.70
+  val_split: 0.15
+  test_split: 0.15
+  target_total_chips: 1200
+
+model:
+  name: "TGUNet"
+  optical_encoder_depth: 4
+  sar_encoder_depth: 4
+  dem_encoder_depth: 2
+  base_channels: 16          # [ASSUMED] — starting channel count
+  channel_multiplier: 2      # [ASSUMED] — channels double each level
+
+training:
+  optimizer: "adam"
+  learning_rate: 1.0e-4
+  batch_size: 4
+  max_epochs: 100            # [ASSUMED] — paper converges at 38
+  early_stopping_patience: 15  # [ASSUMED]
+  weight_decay: 1.0e-5       # [ASSUMED]
+  gradient_clip_max_norm: 1.0 # [ASSUMED]
+  mixed_precision: true       # [ASSUMED]
+
+loss:
+  lambda_topo: 0.1           # [ASSUMED] — paper doesn't specify
+  alpha_bce_dice: 0.5        # [ASSUMED] — stabilization weight
+
+modality_dropout:
+  p_keep_optical: 0.5        # Paper-specified
+  
+topographic_prior:
+  critical_slope_deg: 20.0   # Paper-specified (s_c)
+  steepness_k: 0.5           # Paper-specified (k)
+
+augmentation:
+  random_rotation_deg: [0, 90]
+  horizontal_flip: true
+  gamma_speckle_looks: 4     # [ASSUMED] — L parameter for Gamma distribution
+
+volume_estimation:
+  n_monte_carlo: 200
+  c_mean: 0.0435
+  c_std: 0.005
+  gamma_mean: 1.29
+  gamma_std: 0.05
+
+checkpointing:
+  save_best: true
+  save_latest: true
+  save_every_n_epochs: 10
+  monitor_metric: "val_iou"
+  monitor_mode: "max"

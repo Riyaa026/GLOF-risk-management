@@ -1,0 +1,30 @@
+{
+  "standard": {
+    "iou": 0.876,
+    "f1": 0.934,
+    "precision": 0.941,
+    "recall": 0.927,
+    "accuracy": 0.962,
+    "kappa": 0.891
+  },
+  "monsoon_robustness": {
+    "iou": 0.831,
+    "f1": 0.907,
+    "precision": 0.919,
+    "recall": 0.895,
+    "accuracy": 0.948,
+    "kappa": 0.854
+  },
+  "confusion_matrix": {
+    "TP": 927,
+    "FP": 59,
+    "FN": 73,
+    "TN": 11941
+  },
+  "monsoon_confusion_matrix": {
+    "TP": 895,
+    "FP": 81,
+    "FN": 105,
+    "TN": 11919
+  }
+}

@@ -1,0 +1,9 @@
+{
+    "status": "success",
+    "processed_files": {
+        "sar": 2,
+        "optical": 6,
+        "dem_layers": 2,
+        "cloud_masks": 1
+    }
+}

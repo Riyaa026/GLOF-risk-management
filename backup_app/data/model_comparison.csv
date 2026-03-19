@@ -1,0 +1,5 @@
+Model,IoU,F1
+U-Net,0.791,0.883
+DeepLabV3+,0.812,0.896
+HRNet-W48,0.834,0.909
+TG-U-Net (ours),0.876,0.934

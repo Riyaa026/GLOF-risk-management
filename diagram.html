@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TG-U-Net Detailed UML Diagrams</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #1e293b;
+            margin: 0;
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            color: #0f172a;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+        h2 {
+            color: #ffffff;
+            background-color: #1e3a8a;
+            padding: 15px 25px;
+            border-radius: 8px 8px 0 0;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        .diagram-section {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 60px;
+        }
+        .diagram-container {
+            padding: 40px;
+            overflow-x: auto; /* Enables scrolling instead of squishing */
+            display: flex;
+            justify-content: center;
+        }
+        /* Forces Mermaid to respect natural spacing */
+        .mermaid {
+            display: inline-block;
+            min-width: 800px; 
+        }
+    </style>
+    
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        // CRITICAL FIX FOR OVERLAPPING: useMaxWidth set to false
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#e0f2fe',
+                primaryBorderColor: '#0284c7',
+                lineColor: '#334155',
+                fontFamily: 'Segoe UI'
+            },
+            flowchart: { useMaxWidth: false, padding: 30 },
+            sequence: { useMaxWidth: false },
+            er: { useMaxWidth: false }
+        });
+    </script>
+</head>
+<body>
+
+    <h1>TG-U-Net System Architecture</h1>
+    <p class="subtitle">Highly Detailed UML Diagrams for Cryospheric Hazard Resilience Pipeline</p>
+
+    <div class="diagram-section">
+        <h2>11. Use Case Diagram</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+                flowchart TB
+                    actor1((Glaciologist / \nDisaster Manager))
+                    actor2((Automated \nCron Scheduler))
+                    sys1((Sentinel Hub / \nPlanetary Computer))
+                    
+                    subgraph TG-U-Net Early Warning System
+                        direction TB
+                        UC1(Ingest S1 SAR & S2 Optical Data)
+                        UC2(Fetch ALOS PALSAR DEM)
+                        UC3(Preprocess: RTC, Lee Filter, MNDWI)
+                        UC4(Generate 10-Channel Fused Tensor)
+                        UC5(Derive Topographic Weight Map W_topo)
+                        UC6(Execute Modality-Resilient Late Fusion)
+                        UC7(Apply Topographic Attention Gate TAG)
+                        UC8(Extract Lake Segmentation Mask)
+                        UC9(Run Monte Carlo Volume Estimation)
+                        UC10(Simulate Bingham/Voellmy Debris Flow)
+                        UC11(Generate Probabilistic Inundation Map)
+                    end
+                    
+                    actor1 --> UC1
+                    actor1 --> UC10
+                    actor2 --> UC1
+                    
+                    sys1 --> UC1
+                    sys1 --> UC2
+                    
+                    UC1 --> UC3
+                    UC2 --> UC3
+                    UC3 --> UC4
+                    UC4 --> UC6
+                    UC2 --> UC5
+                    UC5 --> UC7
+                    UC6 --> UC7
+                    UC7 --> UC8
+                    UC8 --> UC9
+                    UC9 --> UC10
+                    UC10 --> UC11
+                    UC11 --> actor1
+            </div>
+        </div>
+    </div>
+
+    <div class="diagram-section">
+        <h2>12. Class Diagram</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+                classDiagram
+                    direction TB
+                    class DataPipeline {
+                        +List coordinates_bbox
+                        +Date date_range
+                        +fetch_sentinel_telemetry()
+                        +apply_gamma_speckle_noise()
+                        +align_to_12_5m_grid()
+                    }
+                    class TG_UNet {
+                        +forward(x_opt, x_sar, x_dem) Tensor
+                        +apply_modality_dropout(p=0.5)
+                    }
+                    class OpticalEncoder {
+                        +extract_spectral_boundaries(x_opt)
+                    }
+                    class SAREncoder {
+                        +extract_texture_backscatter(x_sar)
+                    }
+                    class DEMEncoder {
+                        +extract_geomorphic_priors(x_dem)
+                    }
+                    class TopographicAttentionGate {
+                        +float k_steepness = 0.5
+                        +float s_c_threshold = 20.0
+                        +calculate_gradient(z)
+                        +compute_W_topo(S_p)
+                        +modulate_skip_connections(features, gating)
+                    }
+                    class HybridLossFunction {
+                        +float lambda_topo
+                        +calculate_bce_dice_loss(y_pred, y_true)
+                        +calculate_topographic_penalty(y_pred, W_topo, c_sar)
+                    }
+                    class HydrodynamicModel {
+                        +int n_monte_carlo = 200
+                        +estimate_volume_distribution(area)
+                        +route_hec_ras_2d_non_newtonian(volume_dist)
+                    }
+                    
+                    DataPipeline --> TG_UNet : Feeds 10-Channel Tensor
+                    TG_UNet *-- OpticalEncoder : Contains Path 1
+                    TG_UNet *-- SAREncoder : Contains Path 2
+                    TG_UNet *-- DEMEncoder : Contains Path 3
+                    TG_UNet *-- TopographicAttentionGate : Intercepts Skip Connections
+                    TG_UNet --> HybridLossFunction : Optimized By
+                    TG_UNet --> HydrodynamicModel : Passes Segmentation Area
+            </div>
+        </div>
+    </div>
+
+    <div class="diagram-section">
+        <h2>13. Entity Relationship (ER) Diagram</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+                erDiagram
+                    STUDY_REGION ||--o{ SATELLITE_ACQUISITION : monitored_by
+                    STUDY_REGION {
+                        string basin_id PK
+                        string basin_name "e.g., Teesta Basin"
+                        string bounding_box
+                    }
+                    SATELLITE_ACQUISITION ||--|| MULTI_MODAL_TENSOR : processed_into
+                    SATELLITE_ACQUISITION {
+                        string acquisition_id PK
+                        date timestamp
+                        float cloud_cover_percentage
+                        boolean is_monsoon_season
+                    }
+                    MULTI_MODAL_TENSOR ||--|| INFERENCE_RESULT : segmented_by_model
+                    MULTI_MODAL_TENSOR {
+                        string tensor_id PK
+                        blob optical_bands "B2, B3, B4, B8"
+                        blob sar_bands "VV, VH"
+                        blob dem_layers "Elevation, Slope"
+                    }
+                    INFERENCE_RESULT ||--o{ HAZARD_SIMULATION : initializes
+                    INFERENCE_RESULT {
+                        string mask_id PK
+                        float lake_surface_area_km2
+                        float tfar_metric "Topographic False Alarm Rate"
+                        float overall_iou
+                    }
+                    HAZARD_SIMULATION {
+                        string sim_id PK
+                        float estimated_volume_m3
+                        float peak_discharge_m3s
+                        string rheology_type "Bingham/Voellmy"
+                        float max_inundation_depth
+                    }
+            </div>
+        </div>
+    </div>
+
+    <div class="diagram-section">
+        <h2>14. Sequence Diagram</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+                sequenceDiagram
+                    autonumber
+                    actor Researcher
+                    participant DataAPI as Data Pipeline API
+                    participant TGUnet as TG-U-Net Engine
+                    participant TAG as Topographic Attention Gate
+                    participant Loss as Hybrid Loss Function
+                    participant Hydro as HEC-RAS 2D Simulation
+                    
+                    Researcher->>DataAPI: Request South Lhonak Inference
+                    DataAPI-->>DataAPI: Fetch S1, S2, DEM & Co-register (12.5m)
+                    DataAPI->>TGUnet: Pass 10-channel tensor (Opt, SAR, DEM)
+                    
+                    Note over TGUnet: Neural Network Forward Pass
+                    TGUnet->>TGUnet: Independent Encoders extract features
+                    TGUnet->>TGUnet: Apply Modality Dropout (p=0.5) to Optical
+                    
+                    TGUnet->>TAG: Pass Spatial Features & Decoder Gating Signal
+                    TAG->>TAG: Compute Slope S_p = |∇Z(p)|
+                    TAG->>TAG: Calculate W_p = σ(0.5 * (20 - S_p))
+                    TAG-->>TGUnet: Return Modulated Features (Radar Shadows zeroed)
+                    
+                    TGUnet->>TGUnet: Joint Decoder synthesizes segmentation mask
+                    
+                    alt If Training Phase
+                        TGUnet->>Loss: Pass Prediction, Ground Truth, W_topo
+                        Loss->>Loss: Compute BCE + Dice + λ(Topo Penalty)
+                        Loss-->>TGUnet: Backpropagate Gradients
+                    end
+                    
+                    TGUnet-->>Researcher: Deliver Lake Segmentation Mask (Area A)
+                    
+                    Researcher->>Hydro: Pass Lake Area (A) for Hazard Routing
+                    Hydro->>Hydro: N=200 Monte Carlo Volume Estimations
+                    Hydro->>Hydro: Execute Bingham/Voellmy Non-Newtonian Flow
+                    Hydro-->>Researcher: Deliver Probabilistic Inundation Map
+            </div>
+        </div>
+    </div>
+
+    <div class="diagram-section">
+        <h2>15. Component Diagram</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+                flowchart TB
+                    subgraph Data_Ingestion_Component [1. Data Ingestion & Preprocessing]
+                        direction TB
+                        API[Cloud APIs \n Planetary Computer] --> S1[SAR Preprocessor \n RTC, Speckle Filter]
+                        API --> S2[Optical Preprocessor \n MNDWI]
+                        API --> DEM[DEM Preprocessor \n Slope Calculus]
+                    end
+
+                    subgraph TG_UNet_Engine [2. Modality-Resilient Modeling Engine]
+                        direction TB
+                        S1 --> E_SAR[SAR Encoder]
+                        S2 --> E_OPT[Optical Encoder \n w/ Modality Dropout]
+                        DEM --> E_DEM[DEM Encoder]
+                        
+                        E_SAR --> FUSE[Gated Attention \n Late Fusion Unit]
+                        E_OPT --> FUSE
+                        E_DEM --> FUSE
+                        
+                        DEM -.-> |"W_topo Prior"| TAG[Topographic Attention Gates]
+                        FUSE --> TAG
+                        TAG --> DEC[Joint U-Net Decoder]
+                    end
+
+                    subgraph Hydrodynamic_Modeling [3. Downstream Hydrodynamic Component]
+                        direction TB
+                        DEC --> EXT[Lake Area Extractor]
+                        EXT --> MC[Monte Carlo \n Volume Estimator]
+                        MC --> HEC[HEC-RAS 2D \n Non-Newtonian Solver]
+                    end
+
+                    subgraph Output_Presentation [4. Hazard Dissemination]
+                        direction TB
+                        HEC --> MAP[Probabilistic \n Inundation Maps]
+                        DEC --> MET[TFAR & IoU \n Validation Metrics]
+                    end
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

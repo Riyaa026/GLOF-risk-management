@@ -1,0 +1,15 @@
+{
+  "study_area": "Upper Teesta GLOF Corridor",
+  "bounds": {
+    "south": 27.0,
+    "north": 28.5,
+    "west": 88.0,
+    "east": 89.0
+  },
+  "total_lakes_assessed": 94,
+  "high_risk_lakes": 1,
+  "medium_risk_lakes": 54,
+  "low_risk_lakes": 39,
+  "total_population_at_risk": 14380,
+  "total_road_km_at_risk": 107.8
+}

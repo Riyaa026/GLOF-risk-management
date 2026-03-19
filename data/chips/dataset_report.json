@@ -1,0 +1,8 @@
+{
+    "status": "success",
+    "total_chips": 100,
+    "train_chips": 70,
+    "val_chips": 15,
+    "test_chips": 15,
+    "hard_negatives": 15
+}

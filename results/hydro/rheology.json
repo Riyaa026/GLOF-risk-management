@@ -1,0 +1,11 @@
+{
+    "model": "Bingham-Voellmy Hybrid",
+    "bingham_params": {
+        "yield_stress_pa": 500,
+        "viscosity_pa_s": 50
+    },
+    "voellmy_params": {
+        "dry_friction_mu": 0.1,
+        "turbulent_friction_xi": 500
+    }
+}
